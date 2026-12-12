@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My To-Do</h1>
+<form method="post">
+  {% csrf_token %}
+  <input name="title" placeholder="Naya task" required>
+  <button>Add</button>
+</form>
+<ul>
+  {% for task in tasks %}
+    <li>
+  {% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
+  <form method="post" action="{% url 'toggle_task' task.pk %}" style="display:inline">
+    {% csrf_token %}
+    <button>{% if task.done %}Undo{% else %}Done{% endif %}</button>
+  </form>
+  <form method="post" action="{% url 'delete_task' task.pk %}" style="display:inline">
+    {% csrf_token %}
+    <button>Delete</button>
+  </form>
+   <form method="post" action="{% url 'edit_task' task.pk %}" style="display:inline">
+    {% csrf_token %}
+    <button>Edit</button>
+  </form>
+  
+</li>
+  {% empty %}
+    <li>Koi task nahi hai</li>
+  {% endfor %}
+</ul>
+</body>
+</html>
