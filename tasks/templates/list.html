@@ -7,6 +7,10 @@
 </head>
 <body>
     <h1>My To-Do</h1>
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button>Logout</button>
+</form>
 <form method="post">
   {% csrf_token %}
   <input name="title" placeholder="Naya task" required>
@@ -24,10 +28,7 @@
     {% csrf_token %}
     <button>Delete</button>
   </form>
-   <form method="post" action="{% url 'edit_task' task.pk %}" style="display:inline">
-    {% csrf_token %}
-    <button>Edit</button>
-  </form>
+  <a href="{% url 'edit_task' task.pk %}">Edit</a>
   
 </li>
   {% empty %}

@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from tasks import views
 
 urlpatterns = [
@@ -23,5 +23,7 @@ urlpatterns = [
     path("",views.task_list, name="task_list"),
     path("toggle/<int:task_id>/",views.toggle_task, name="toggle_task"),
     path("delete/<int:task_id>/",views.delete_task,name='delete_task'),
-    path("edit/<int:task_id>/",views.edit_task, name="edit_task")
+    path("edit/<int:task_id>/",views.edit_task, name="edit_task"),
+    path("signup/", views.signup,name="signup"),
+    path("accounts/",include("django.contrib.auth.urls")),
 ]
